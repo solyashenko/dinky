@@ -141,7 +141,7 @@ const siteCopy = {
     founders: {
       kicker: "Founder-led",
       title: "Built by operators who know what profitable performance really looks like",
-      text: "Sergey Liashenko and Alexey Soldov have spent more than 12 years building businesses in advertising and AdTech. They have worked on social media advertising platforms, DSP-related products, and performance systems designed for serious clients and real budgets.",
+      text: "Sergey Liashenko and Alexey Solodov have spent more than 12 years building businesses in advertising and AdTech. They have worked on social media advertising platforms, DSP-related products, and performance systems designed for serious clients and real budgets.",
       cards: [
         {
           name: "Sergey Liashenko",
@@ -149,7 +149,7 @@ const siteCopy = {
           text: "Co-founder focused on advertising operations, commercial strategy, and performance execution in real business environments.",
         },
         {
-          name: "Alexey Soldov",
+          name: "Alexey Solodov",
           image: "/founders/alexey-soldov.png",
           text: "Co-founder focused on analytics systems, marketing infrastructure, and building scalable AdTech products.",
         },
@@ -308,7 +308,7 @@ const siteCopy = {
     founders: {
       kicker: "Mene par les fondateurs",
       title: "Construit par des operateurs qui savent a quoi ressemble une performance vraiment rentable",
-      text: "Sergey Liashenko et Alexey Soldov ont passe plus de 12 ans a construire des activites dans la publicite et l'AdTech. Ils ont travaille sur des plateformes publicitaires social media, des produits lies aux DSP et des systemes de performance concus pour des clients exigeants et des budgets reels.",
+      text: "Sergey Liashenko et Alexey Solodov ont passe plus de 12 ans a construire des activites dans la publicite et l'AdTech. Ils ont travaille sur des plateformes publicitaires social media, des produits lies aux DSP et des systemes de performance concus pour des clients exigeants et des budgets reels.",
       cards: [
         {
           name: "Sergey Liashenko",
@@ -316,7 +316,7 @@ const siteCopy = {
           text: "Co-fondateur concentre sur les operations publicitaires, la strategie commerciale et l'execution de la performance dans des environnements business reels.",
         },
         {
-          name: "Alexey Soldov",
+          name: "Alexey Solodov",
           image: "/founders/alexey-soldov.png",
           text: "Co-fondateur concentre sur les systemes analytics, l'infrastructure marketing et la construction de produits AdTech scalables.",
         },
@@ -483,21 +483,13 @@ export default function Page() {
         }
 
         .brand-title {
-          display: inline-flex;
-          align-items: flex-end;
-          gap: 0.01em;
+          display: inline-block;
           font-size: 26px;
           font-weight: 760;
           line-height: 1.06;
-          letter-spacing: -0.02em;
+          letter-spacing: -0.04em;
           color: var(--text);
           white-space: nowrap;
-          padding-right: 0.08em;
-        }
-
-        .brand-letter {
-          display: inline-block;
-          min-width: 0.52em;
         }
 
         .brand-subtitle {
@@ -1117,13 +1109,7 @@ export default function Page() {
                 />
               </span>
               <span className="brand-word">
-                <span className="brand-title" aria-label="Dinky">
-                  {"Dinky".split("").map((letter, index) => (
-                    <span key={`${letter}-${index}`} className="brand-letter">
-                      {letter}
-                    </span>
-                  ))}
-                </span>
+                <span className="brand-title">Dinky</span>
                 <span className="brand-subtitle">{t.brandSubtitle}</span>
               </span>
             </a>
