@@ -3,6 +3,8 @@
 import * as React from "react";
 import { z } from "zod";
 
+type Locale = "en" | "fr";
+
 const trafficOptions = [
   "Google Ads",
   "Meta Ads",
@@ -13,21 +15,155 @@ const trafficOptions = [
 const monthlySpendOptions = ["€10k–€30k", "€30k–€70k", "€70k–€150k", "€150k+"] as const;
 const shopifyOptions = ["Shopify", "Other", "Not sure"] as const;
 
-const schema = z.object({
-  fullName: z.string().min(2, "Please enter your full name."),
-  email: z.string().email("Please enter a valid work email."),
-  company: z.string().min(2, "Please enter your company name."),
-  website: z.string().url("Please enter a valid website URL (including https://)."),
-  trafficSources: z
-    .array(z.enum(trafficOptions as unknown as [string, ...string[]]))
-    .min(1, "Select at least one traffic source.")
-    .max(3, "Select up to 3 traffic sources."),
-  monthlySpend: z.enum(monthlySpendOptions as unknown as [string, ...string[]]),
-  platform: z.enum(shopifyOptions as unknown as [string, ...string[]]),
-  notes: z.string().optional(),
-});
+type TrafficSource = (typeof trafficOptions)[number];
+type MonthlySpend = (typeof monthlySpendOptions)[number];
+type Platform = (typeof shopifyOptions)[number];
 
-type FormValues = z.infer<typeof schema>;
+type FormValues = {
+  fullName: string;
+  email: string;
+  company: string;
+  website: string;
+  trafficSources: TrafficSource[];
+  monthlySpend: MonthlySpend;
+  platform: Platform;
+  notes: string;
+};
+
+const formCopy = {
+  en: {
+    successTop: "Audit request",
+    successTitle: "Request received",
+    leadTop: "Free audit - no obligation",
+    title: "Request your free audit",
+    copy:
+      "Tell us up to 3 traffic sources. Dinky will diagnose what is driving performance issues and send actionable recommendations with no obligations.",
+    labels: {
+      fullName: "Full name",
+      email: "Work email",
+      company: "Company",
+      website: "Website URL",
+      trafficSources: "What traffic sources do you want audited? (up to 3)",
+      monthlySpend: "Monthly ad spend range",
+      platform: "Shopify / e-commerce platform",
+      notes: "Any notes for your audit (optional)",
+    },
+    placeholders: {
+      fullName: "Your name",
+      email: "name@company.com",
+      company: "Company",
+      website: "https://...",
+      notes:
+        "e.g., ROAS dropped after a tracking change, creative fatigue, or conversion rate issues.",
+    },
+    legal:
+      "By submitting, you agree to be contacted about your audit request. No contract. No obligation.",
+    submitIdle: "Get my free audit",
+    submitBusy: "Submitting...",
+    messages: {
+      success:
+        "Submitted. Next, Dinky will review your request and follow up with the details needed to deliver your audit.",
+      error: "Something went wrong. Please try again in a moment.",
+      requestFailed: "Request failed",
+    },
+    validation: {
+      fullName: "Please enter your full name.",
+      email: "Please enter a valid work email.",
+      company: "Please enter your company name.",
+      website: "Please enter a valid website URL (including https://).",
+      trafficMin: "Select at least one traffic source.",
+      trafficMax: "Select up to 3 traffic sources.",
+    },
+  },
+  fr: {
+    successTop: "Demande d'audit",
+    successTitle: "Demande recue",
+    leadTop: "Audit gratuit - sans engagement",
+    title: "Demandez votre audit gratuit",
+    copy:
+      "Indiquez jusqu'a 3 sources de trafic. Dinky identifiera ce qui freine vos performances et vous enverra des recommandations actionnables, sans engagement.",
+    labels: {
+      fullName: "Nom complet",
+      email: "Email professionnel",
+      company: "Entreprise",
+      website: "URL du site",
+      trafficSources: "Quelles sources de trafic voulez-vous faire auditer ? (jusqu'a 3)",
+      monthlySpend: "Budget publicitaire mensuel",
+      platform: "Shopify / plateforme e-commerce",
+      notes: "Notes pour votre audit (optionnel)",
+    },
+    placeholders: {
+      fullName: "Votre nom",
+      email: "nom@entreprise.com",
+      company: "Entreprise",
+      website: "https://...",
+      notes:
+        "ex. : le ROAS a baisse apres un changement de tracking, une fatigue creative, ou des soucis de conversion.",
+    },
+    legal:
+      "En envoyant ce formulaire, vous acceptez d'etre contacte au sujet de votre demande d'audit. Aucun contrat. Aucun engagement.",
+    submitIdle: "Recevoir mon audit gratuit",
+    submitBusy: "Envoi en cours...",
+    messages: {
+      success:
+        "Envoye. Dinky va maintenant examiner votre demande et revenir vers vous avec les informations necessaires pour realiser votre audit.",
+      error: "Une erreur est survenue. Merci de reessayer dans un instant.",
+      requestFailed: "Echec de la demande",
+    },
+    validation: {
+      fullName: "Veuillez saisir votre nom complet.",
+      email: "Veuillez saisir un email professionnel valide.",
+      company: "Veuillez saisir le nom de votre entreprise.",
+      website: "Veuillez saisir une URL valide, avec https://.",
+      trafficMin: "Selectionnez au moins une source de trafic.",
+      trafficMax: "Selectionnez jusqu'a 3 sources de trafic.",
+    },
+  },
+} as const;
+
+const trafficSourceLabels: Record<Locale, Record<TrafficSource, string>> = {
+  en: {
+    "Google Ads": "Google Ads",
+    "Meta Ads": "Meta Ads",
+    "TikTok Ads": "TikTok Ads",
+    Other: "Other",
+  },
+  fr: {
+    "Google Ads": "Google Ads",
+    "Meta Ads": "Meta Ads",
+    "TikTok Ads": "TikTok Ads",
+    Other: "Autre",
+  },
+};
+
+const platformLabels: Record<Locale, Record<Platform, string>> = {
+  en: {
+    Shopify: "Shopify",
+    Other: "Other",
+    "Not sure": "Not sure",
+  },
+  fr: {
+    Shopify: "Shopify",
+    Other: "Autre",
+    "Not sure": "Je ne sais pas",
+  },
+};
+
+function getSchema(copy: (typeof formCopy)[Locale]) {
+  return z.object({
+    fullName: z.string().min(2, copy.validation.fullName),
+    email: z.string().email(copy.validation.email),
+    company: z.string().min(2, copy.validation.company),
+    website: z.string().url(copy.validation.website),
+    trafficSources: z
+      .array(z.enum(trafficOptions as unknown as [string, ...string[]]))
+      .min(1, copy.validation.trafficMin)
+      .max(3, copy.validation.trafficMax),
+    monthlySpend: z.enum(monthlySpendOptions as unknown as [string, ...string[]]),
+    platform: z.enum(shopifyOptions as unknown as [string, ...string[]]),
+    notes: z.string().optional(),
+  });
+}
 
 const initialValues: FormValues = {
   fullName: "",
@@ -40,7 +176,9 @@ const initialValues: FormValues = {
   notes: "",
 };
 
-export function AuditRequestForm() {
+export function AuditRequestForm({ locale = "en" }: { locale?: Locale }) {
+  const copy = formCopy[locale];
+  const schema = React.useMemo(() => getSchema(copy), [copy]);
   const [values, setValues] = React.useState<FormValues>(initialValues);
   const [errors, setErrors] = React.useState<Record<string, string>>({});
   const [status, setStatus] = React.useState<
@@ -87,23 +225,23 @@ export function AuditRequestForm() {
       });
 
       if (!res.ok) {
-        throw new Error("Request failed");
+        throw new Error(copy.messages.requestFailed);
       }
 
       setStatus("success");
-      setSubmitMessage("Submitted. Next, Dinky will review your request and follow up with the details needed to deliver your audit.");
+      setSubmitMessage(copy.messages.success);
     } catch {
       setStatus("error");
-      setSubmitMessage("Something went wrong. Please try again in a moment.");
+      setSubmitMessage(copy.messages.error);
     }
   }
 
   if (status === "success") {
     return (
       <div className="lead-card">
-        <div className="lead-top">Audit request</div>
+        <div className="lead-top">{copy.successTop}</div>
         <div className="lead-body">
-          <div className="lead-success-title">Request received</div>
+          <div className="lead-success-title">{copy.successTitle}</div>
           <div className="lead-success-copy">{submitMessage}</div>
         </div>
         <style jsx>{styles}</style>
@@ -113,20 +251,18 @@ export function AuditRequestForm() {
 
   return (
     <div className="lead-card">
-      <div className="lead-top">Free audit - no obligation</div>
+      <div className="lead-top">{copy.leadTop}</div>
       <form onSubmit={onSubmit} className="lead-body">
-        <h3 className="lead-title">Request your free audit</h3>
-        <p className="lead-copy">
-          Tell us up to 3 traffic sources. Dinky will diagnose what&rsquo;s driving performance issues and send actionable recommendations with no obligations.
-        </p>
+        <h3 className="lead-title">{copy.title}</h3>
+        <p className="lead-copy">{copy.copy}</p>
 
         <div className="lead-grid">
           <div className="field-wrap">
-            <label className="field-label" htmlFor="fullName">Full name</label>
+            <label className="field-label" htmlFor="fullName">{copy.labels.fullName}</label>
             <input
               id="fullName"
               name="fullName"
-              placeholder="Your name"
+              placeholder={copy.placeholders.fullName}
               value={values.fullName}
               onChange={(e) => setValues((p) => ({ ...p, fullName: e.target.value }))}
               autoComplete="name"
@@ -139,11 +275,11 @@ export function AuditRequestForm() {
           </div>
 
           <div className="field-wrap">
-            <label className="field-label" htmlFor="email">Work email</label>
+            <label className="field-label" htmlFor="email">{copy.labels.email}</label>
             <input
               id="email"
               name="email"
-              placeholder="name@company.com"
+              placeholder={copy.placeholders.email}
               value={values.email}
               onChange={(e) => setValues((p) => ({ ...p, email: e.target.value }))}
               autoComplete="email"
@@ -154,11 +290,11 @@ export function AuditRequestForm() {
           </div>
 
           <div className="field-wrap">
-            <label className="field-label" htmlFor="company">Company</label>
+            <label className="field-label" htmlFor="company">{copy.labels.company}</label>
             <input
               id="company"
               name="company"
-              placeholder="Company"
+              placeholder={copy.placeholders.company}
               value={values.company}
               onChange={(e) => setValues((p) => ({ ...p, company: e.target.value }))}
               autoComplete="organization"
@@ -171,11 +307,11 @@ export function AuditRequestForm() {
           </div>
 
           <div className="field-wrap">
-            <label className="field-label" htmlFor="website">Website URL</label>
+            <label className="field-label" htmlFor="website">{copy.labels.website}</label>
             <input
               id="website"
               name="website"
-              placeholder="https://…"
+              placeholder={copy.placeholders.website}
               value={values.website}
               onChange={(e) => setValues((p) => ({ ...p, website: e.target.value }))}
               autoComplete="url"
@@ -189,7 +325,7 @@ export function AuditRequestForm() {
         </div>
 
         <div className="section-block">
-          <label className="field-label">What traffic sources do you want audited? (up to 3)</label>
+          <label className="field-label">{copy.labels.trafficSources}</label>
           <div className="source-grid">
             {trafficOptions.map((source) => {
               const checked = values.trafficSources.includes(source);
@@ -204,10 +340,10 @@ export function AuditRequestForm() {
                     checked={checked}
                     disabled={disabled}
                     onChange={() => toggleTrafficSource(source)}
-                    aria-label={source}
+                    aria-label={trafficSourceLabels[locale][source]}
                     className="source-check"
                   />
-                  <span>{source}</span>
+                  <span>{trafficSourceLabels[locale][source]}</span>
                 </label>
               );
             })}
@@ -219,11 +355,13 @@ export function AuditRequestForm() {
 
         <div className="lead-grid">
           <div className="field-wrap">
-            <label className="field-label" htmlFor="monthlySpend">Monthly ad spend range</label>
+            <label className="field-label" htmlFor="monthlySpend">{copy.labels.monthlySpend}</label>
             <select
               id="monthlySpend"
               value={values.monthlySpend}
-              onChange={(e) => setValues((p) => ({ ...p, monthlySpend: e.target.value as FormValues["monthlySpend"] }))}
+              onChange={(e) =>
+                setValues((p) => ({ ...p, monthlySpend: e.target.value as MonthlySpend }))
+              }
               className="field-control"
             >
               {monthlySpendOptions.map((opt) => (
@@ -235,16 +373,18 @@ export function AuditRequestForm() {
           </div>
 
           <div className="field-wrap">
-            <label className="field-label" htmlFor="platform">Shopify / e-commerce platform</label>
+            <label className="field-label" htmlFor="platform">{copy.labels.platform}</label>
             <select
               id="platform"
               value={values.platform}
-              onChange={(e) => setValues((p) => ({ ...p, platform: e.target.value as FormValues["platform"] }))}
+              onChange={(e) =>
+                setValues((p) => ({ ...p, platform: e.target.value as Platform }))
+              }
               className="field-control"
             >
               {shopifyOptions.map((opt) => (
                 <option key={opt} value={opt}>
-                  {opt}
+                  {platformLabels[locale][opt]}
                 </option>
               ))}
             </select>
@@ -252,11 +392,11 @@ export function AuditRequestForm() {
         </div>
 
         <div className="section-block">
-          <label className="field-label" htmlFor="notes">Any notes for your audit (optional)</label>
+          <label className="field-label" htmlFor="notes">{copy.labels.notes}</label>
           <textarea
             id="notes"
             name="notes"
-            placeholder="e.g., ROAS dropped after a tracking change, creative fatigue, or conversion rate issues."
+            placeholder={copy.placeholders.notes}
             value={values.notes}
             onChange={(e) => setValues((p) => ({ ...p, notes: e.target.value }))}
             className="field-control textarea-control"
@@ -264,12 +404,10 @@ export function AuditRequestForm() {
         </div>
 
         {status === "error" && submitMessage ? (
-          <div className="mt-4 text-sm text-rose-400">{submitMessage}</div>
+          <div className="field-error">{submitMessage}</div>
         ) : null}
 
-        <div className="legal">
-          By submitting, you agree to be contacted about your audit request. No contract. No obligation.
-        </div>
+        <div className="legal">{copy.legal}</div>
 
         <div className="cta-row">
           <button
@@ -277,7 +415,7 @@ export function AuditRequestForm() {
             disabled={status === "submitting"}
             className="cta-btn"
           >
-            {status === "submitting" ? "Submitting…" : "Get my free audit"}
+            {status === "submitting" ? copy.submitBusy : copy.submitIdle}
           </button>
         </div>
       </form>

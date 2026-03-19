@@ -1,7 +1,370 @@
+"use client";
+
+import * as React from "react";
 import { AuditRequestForm } from "@/components/landing/LeadForm/AuditRequestForm";
 import Image from "next/image";
 
+type Locale = "en" | "fr";
+
+const siteCopy = {
+  en: {
+    brandSubtitle: "Data • Insights • Navigation • Knowledge • Yield",
+    nav: {
+      problem: "Problem",
+      deliverables: "Deliverables",
+      founders: "Founders",
+      cta: "Get Free Audit",
+      languageLabel: "Switch language",
+      homeAria: "Dinky home",
+    },
+    hero: {
+      eyebrow: "Performance intelligence for e-commerce teams",
+      title: "Turn scattered ad data into clear, profitable decisions.",
+      description:
+        "Dinky helps brands move from multi-channel chaos to one transparent, optimized system. We audit media, measurement, creative, and site performance so you know exactly what is driving growth and what is quietly wasting budget.",
+      primaryCta: "Get Free Audit",
+      secondaryCta: "See Deliverables",
+      chips: [
+        "Google Ads",
+        "Meta Ads",
+        "TikTok Ads",
+        "GA4 / Shopify",
+        "Attribution clarity",
+      ],
+      mascotAlt: "Dinky brand illustration",
+      metrics: {
+        reportedLabel: "Reported platform ROAS",
+        reportedValue: "4.2x",
+        reportedSub: "the story most dashboards tell",
+        actualLabel: "Actual profit direction",
+        actualValue: "-8%",
+        actualSub: "what Dinky helps explain",
+      },
+      philosophy: {
+        kicker: "Brand philosophy",
+        title: "From chaos to structure, from reports to real navigation.",
+        description:
+          "Dinky is built around a simple idea: data should not just be collected. It should help teams see clearly, act confidently, and grow with less waste.",
+        items: [
+          {
+            title: "Data",
+            text: "Clean inputs across channels, analytics, and store behavior.",
+          },
+          {
+            title: "Navigation",
+            text: "Clear direction on what to fix first and what to ignore.",
+          },
+          {
+            title: "Yield",
+            text: "More profitable decisions, not just more reporting noise.",
+          },
+        ],
+      },
+    },
+    summaryCards: [
+      {
+        kicker: "The pain",
+        title: "You are buying traffic, but not always buying clarity",
+        text: "Most teams have reports. Very few have a reliable diagnosis of what is actually creating profit and what is quietly wasting money.",
+      },
+      {
+        kicker: "The difference",
+        title: "Dinky interprets the system, not just the numbers",
+        text: "Dinky does the analytical work for you. We do not just aggregate data; we interpret it and translate it into decisions.",
+      },
+      {
+        kicker: "The result",
+        title: "A calmer, more accountable path to profitable growth",
+        text: "You get priorities, recommendations, and a practical path forward you can execute internally or with our support.",
+      },
+    ],
+    problem: {
+      kicker: "Why this matters",
+      title: "Most analytics stacks are useful for reporting, but weak at guiding decisions",
+      text: "That is why brands keep scaling into inefficiency. The numbers feel good enough to continue, but the underlying system is still leaking value.",
+      bullets: [
+        "ROAS looks positive, but contribution margin is weak",
+        "Platforms and analytics tell different stories",
+        "Budget is allocated to the wrong campaigns or channels",
+        "Creative fatigue goes unnoticed for too long",
+        "Website friction kills performance after the click",
+        "Teams miss growth opportunities because no one is connecting the system end-to-end",
+      ],
+    },
+    deliverables: {
+      kicker: "Deliverables",
+      title: "What you receive from Dinky",
+      items: [
+        "Wasted budget analysis across channels and campaigns",
+        "Tracking and attribution review",
+        "Creative performance analysis",
+        "Website conversion friction insights",
+        "Missed inventory and channel opportunities",
+        "Prioritized action plan with clear next steps",
+      ],
+    },
+    howItWorks: {
+      kicker: "How it works",
+      title: "Simple, founder-led, and built around useful output",
+      steps: [
+        {
+          title: "Submit your audit request",
+          text: "Share your store, channels, and current spend range.",
+        },
+        {
+          title: "We review up to 3 traffic sources",
+          text: "Ads, attribution, creative signals, and website behavior.",
+        },
+        {
+          title: "You get a first diagnosis",
+          text: "What is misleading, what is leaking value, and what to fix first.",
+        },
+        {
+          title: "Choose your next step",
+          text: "Use the recommendations internally or continue with a deeper audit.",
+        },
+      ],
+    },
+    audit: {
+      kicker: "Free audit",
+      title: "See what is actually broken before you scale harder",
+      text: "We review up to 3 traffic sources and show you what is misleading, what is wasted, and what to fix first. No long intro calls. No obligation. Just a useful, founder-led starting point.",
+      list: [
+        "Up to 3 traffic sources reviewed",
+        "Founder-led diagnostic perspective",
+        "Actionable recommendations",
+        "Clear next steps with no obligation",
+      ],
+      primaryCta: "Request Free Audit",
+      secondaryCta: "Meet the Founders",
+    },
+    founders: {
+      kicker: "Founder-led",
+      title: "Built by operators who know what profitable performance really looks like",
+      text: "Sergey Liashenko and Alexey Soldov have spent more than 12 years building businesses in advertising and AdTech. They have worked on social media advertising platforms, DSP-related products, and performance systems designed for serious clients and real budgets.",
+      cards: [
+        {
+          name: "Sergey Liashenko",
+          image: "/founders/sergey-liashenko.png",
+          text: "Co-founder focused on advertising operations, commercial strategy, and performance execution in real business environments.",
+        },
+        {
+          name: "Alexey Soldov",
+          image: "/founders/alexey-soldov.png",
+          text: "Co-founder focused on analytics systems, marketing infrastructure, and building scalable AdTech products.",
+        },
+      ],
+      philosophyTitle: "Why Dinky exists",
+      philosophyText:
+        "Because most companies do not need more dashboards. They need an intelligent operating view that turns fragmented signals into clear action.",
+      philosophyBullets: [
+        "Less noise, more navigation",
+        "Less guessing, more accountability",
+        "Less reporting theater, more profitable decisions",
+      ],
+    },
+    footer: {
+      aboutTitle: "Dinky",
+      aboutText:
+        "We help e-commerce teams turn scattered ad data into a clear diagnosis, priority actions, and measurable growth decisions.",
+      officeTitle: "Office",
+      contactTitle: "Contact",
+      created: "Created in 2026",
+      bottom: "Performance analytics, attribution clarity, profitable growth.",
+      logoAlt: "Dinky mark",
+    },
+  },
+  fr: {
+    brandSubtitle: "Data • Insights • Navigation • Knowledge • Yield",
+    nav: {
+      problem: "Probleme",
+      deliverables: "Livrables",
+      founders: "Fondateurs",
+      cta: "Audit gratuit",
+      languageLabel: "Changer de langue",
+      homeAria: "Accueil Dinky",
+    },
+    hero: {
+      eyebrow: "Intelligence de performance pour les equipes e-commerce",
+      title: "Transformez des donnees publicitaires dispersees en decisions claires et rentables.",
+      description:
+        "Dinky aide les marques a passer d'un chaos multi-canal a un systeme transparent et optimise. Nous auditons les medias, la mesure, la creation et la performance du site pour vous montrer precisement ce qui fait grandir la marque et ce qui gaspille discrètement le budget.",
+      primaryCta: "Audit gratuit",
+      secondaryCta: "Voir les livrables",
+      chips: [
+        "Google Ads",
+        "Meta Ads",
+        "TikTok Ads",
+        "GA4 / Shopify",
+        "Clarite d'attribution",
+      ],
+      mascotAlt: "Illustration de marque Dinky",
+      metrics: {
+        reportedLabel: "ROAS affiche par les plateformes",
+        reportedValue: "4.2x",
+        reportedSub: "l'histoire que racontent la plupart des dashboards",
+        actualLabel: "Direction reelle du profit",
+        actualValue: "-8%",
+        actualSub: "ce que Dinky aide a expliquer",
+      },
+      philosophy: {
+        kicker: "Philosophie de marque",
+        title: "Du chaos a la structure, des rapports a une vraie navigation.",
+        description:
+          "Dinky repose sur une idee simple : les donnees ne doivent pas seulement etre collectées. Elles doivent aider les equipes a voir clair, agir avec confiance et croitre avec moins de gaspillage.",
+        items: [
+          {
+            title: "Data",
+            text: "Des entrees propres a travers les canaux, l'analytics et le comportement du site.",
+          },
+          {
+            title: "Navigation",
+            text: "Une direction claire sur ce qu'il faut corriger d'abord et ce qu'il faut ignorer.",
+          },
+          {
+            title: "Yield",
+            text: "Des decisions plus rentables, pas seulement plus de bruit dans les reportings.",
+          },
+        ],
+      },
+    },
+    summaryCards: [
+      {
+        kicker: "La douleur",
+        title: "Vous achetez du trafic, mais pas toujours de la clarte",
+        text: "La plupart des equipes ont des rapports. Tres peu ont un diagnostic fiable de ce qui cree vraiment du profit et de ce qui gaspille silencieusement de l'argent.",
+      },
+      {
+        kicker: "La difference",
+        title: "Dinky interprete le systeme, pas seulement les chiffres",
+        text: "Dinky fait le travail analytique pour vous. Nous n'aggregons pas seulement les donnees ; nous les interpretons et les transformons en decisions.",
+      },
+      {
+        kicker: "Le resultat",
+        title: "Un chemin plus calme et plus responsable vers une croissance rentable",
+        text: "Vous obtenez des priorites, des recommandations et une feuille de route concrete a executer en interne ou avec notre accompagnement.",
+      },
+    ],
+    problem: {
+      kicker: "Pourquoi c'est important",
+      title: "La plupart des stacks analytics sont utiles pour reporter, mais faibles pour guider les decisions",
+      text: "C'est pour cela que les marques continuent de scaler dans l'inefficacite. Les chiffres semblent suffisamment bons pour continuer, mais le systeme sous-jacent fuit toujours de la valeur.",
+      bullets: [
+        "Le ROAS semble positif, mais la marge de contribution reste faible",
+        "Les plateformes et l'analytics racontent des histoires differentes",
+        "Le budget est alloue aux mauvaises campagnes ou aux mauvais canaux",
+        "La fatigue creative passe inaperçue trop longtemps",
+        "Les frictions du site cassent la performance apres le clic",
+        "Les equipes ratent des opportunites de croissance parce que personne ne relie le systeme de bout en bout",
+      ],
+    },
+    deliverables: {
+      kicker: "Livrables",
+      title: "Ce que vous recevez de Dinky",
+      items: [
+        "Analyse du budget gaspille par canal et par campagne",
+        "Revue du tracking et de l'attribution",
+        "Analyse de la performance creative",
+        "Insights sur les frictions de conversion du site",
+        "Opportunites manquees sur l'inventaire et les canaux",
+        "Plan d'action priorise avec des prochaines etapes claires",
+      ],
+    },
+    howItWorks: {
+      kicker: "Comment ca marche",
+      title: "Simple, mene par les fondateurs, et construit autour d'un resultat utile",
+      steps: [
+        {
+          title: "Envoyez votre demande d'audit",
+          text: "Partagez votre boutique, vos canaux et votre niveau de depense actuel.",
+        },
+        {
+          title: "Nous analysons jusqu'a 3 sources de trafic",
+          text: "Ads, attribution, signaux creatifs et comportement sur le site.",
+        },
+        {
+          title: "Vous recevez un premier diagnostic",
+          text: "Ce qui est trompeur, ce qui perd de la valeur et ce qu'il faut corriger en premier.",
+        },
+        {
+          title: "Choisissez la suite",
+          text: "Utilisez les recommandations en interne ou poursuivez avec un audit plus approfondi.",
+        },
+      ],
+    },
+    audit: {
+      kicker: "Audit gratuit",
+      title: "Voyez ce qui est vraiment casse avant d'accelerer davantage",
+      text: "Nous analysons jusqu'a 3 sources de trafic et vous montrons ce qui est trompeur, ce qui est gaspille et ce qu'il faut corriger en premier. Pas de longs appels d'introduction. Aucun engagement. Juste un point de depart utile, porte par les fondateurs.",
+      list: [
+        "Jusqu'a 3 sources de trafic analysees",
+        "Diagnostic mene par les fondateurs",
+        "Recommandations actionnables",
+        "Prochaines etapes claires, sans engagement",
+      ],
+      primaryCta: "Demander l'audit gratuit",
+      secondaryCta: "Rencontrer les fondateurs",
+    },
+    founders: {
+      kicker: "Mene par les fondateurs",
+      title: "Construit par des operateurs qui savent a quoi ressemble une performance vraiment rentable",
+      text: "Sergey Liashenko et Alexey Soldov ont passe plus de 12 ans a construire des activites dans la publicite et l'AdTech. Ils ont travaille sur des plateformes publicitaires social media, des produits lies aux DSP et des systemes de performance concus pour des clients exigeants et des budgets reels.",
+      cards: [
+        {
+          name: "Sergey Liashenko",
+          image: "/founders/sergey-liashenko.png",
+          text: "Co-fondateur concentre sur les operations publicitaires, la strategie commerciale et l'execution de la performance dans des environnements business reels.",
+        },
+        {
+          name: "Alexey Soldov",
+          image: "/founders/alexey-soldov.png",
+          text: "Co-fondateur concentre sur les systemes analytics, l'infrastructure marketing et la construction de produits AdTech scalables.",
+        },
+      ],
+      philosophyTitle: "Pourquoi Dinky existe",
+      philosophyText:
+        "Parce que la plupart des entreprises n'ont pas besoin de plus de dashboards. Elles ont besoin d'une vue operationnelle intelligente qui transforme des signaux fragmentes en actions claires.",
+      philosophyBullets: [
+        "Moins de bruit, plus de navigation",
+        "Moins d'intuition, plus de responsabilite",
+        "Moins de theatre du reporting, plus de decisions rentables",
+      ],
+    },
+    footer: {
+      aboutTitle: "Dinky",
+      aboutText:
+        "Nous aidons les equipes e-commerce a transformer des donnees publicitaires eparpillees en diagnostic clair, actions prioritaires et decisions de croissance mesurables.",
+      officeTitle: "Bureau",
+      contactTitle: "Contact",
+      created: "Cree en 2026",
+      bottom: "Analytics de performance, clarte d'attribution, croissance rentable.",
+      logoAlt: "Logo Dinky",
+    },
+  },
+} as const;
+
 export default function Page() {
+  const [locale, setLocale] = React.useState<Locale>("en");
+
+  React.useEffect(() => {
+    const storedLocale = window.localStorage.getItem("dinky-locale");
+    if (storedLocale === "en" || storedLocale === "fr") {
+      setLocale(storedLocale);
+      return;
+    }
+
+    if (window.navigator.language.toLowerCase().startsWith("fr")) {
+      setLocale("fr");
+    }
+  }, []);
+
+  React.useEffect(() => {
+    document.documentElement.lang = locale;
+    window.localStorage.setItem("dinky-locale", locale);
+  }, [locale]);
+
+  const t = siteCopy[locale];
+
   return (
     <>
       <style>{`
@@ -79,6 +442,7 @@ export default function Page() {
           display: flex;
           align-items: center;
           justify-content: space-between;
+          gap: 18px;
           padding: 30px 0 20px;
         }
 
@@ -87,6 +451,7 @@ export default function Page() {
           align-items: center;
           gap: 12px;
           text-decoration: none;
+          min-width: 0;
         }
 
         .brand-mark-wrap {
@@ -112,21 +477,72 @@ export default function Page() {
         .brand-word {
           display: flex;
           flex-direction: column;
-          gap: 2px;
+          gap: 4px;
+          min-width: 0;
+          overflow: visible;
         }
 
         .brand-title {
+          display: inline-flex;
+          align-items: flex-end;
+          gap: 0.01em;
           font-size: 26px;
           font-weight: 760;
-          letter-spacing: -0.04em;
+          line-height: 1.06;
+          letter-spacing: -0.02em;
           color: var(--text);
+          white-space: nowrap;
+          padding-right: 0.08em;
+        }
+
+        .brand-letter {
+          display: inline-block;
+          min-width: 0.52em;
         }
 
         .brand-subtitle {
           color: var(--muted);
-          font-size: 12px;
-          letter-spacing: 0.08em;
+          font-size: 11px;
+          letter-spacing: 0.07em;
           text-transform: uppercase;
+          white-space: nowrap;
+        }
+
+        .nav-right {
+          display: flex;
+          align-items: center;
+          justify-content: flex-end;
+          gap: 14px;
+          flex-wrap: wrap;
+        }
+
+        .lang-switch {
+          display: inline-flex;
+          align-items: center;
+          gap: 4px;
+          padding: 4px;
+          border-radius: 999px;
+          border: 1px solid var(--line);
+          background: rgba(255, 255, 255, 0.88);
+          box-shadow: 0 8px 20px rgba(73, 53, 122, 0.06);
+        }
+
+        .lang-btn {
+          border: 0;
+          background: transparent;
+          color: var(--muted);
+          border-radius: 999px;
+          padding: 8px 12px;
+          font-size: 12px;
+          font-weight: 700;
+          letter-spacing: 0.08em;
+          cursor: pointer;
+        }
+
+        .lang-btn--active {
+          color: var(--text);
+          background: linear-gradient(180deg, #efeaff, #ffffff);
+          box-shadow: inset 0 0 0 1px #d3caeb;
         }
 
         .nav-links {
@@ -360,18 +776,6 @@ export default function Page() {
           line-height: 1.7;
         }
 
-        .finding-list { display: grid; gap: 10px; }
-
-        .finding {
-          padding: 13px 14px;
-          border-radius: 16px;
-          border: 1px solid #d9d2ef;
-          background: #fff;
-          color: #424756;
-          font-size: 15px;
-          line-height: 1.45;
-        }
-
         .summary-grid {
           display: grid;
           grid-template-columns: repeat(3, 1fr);
@@ -476,7 +880,10 @@ export default function Page() {
           line-height: 1.65;
         }
 
-        .audit-box { padding: 32px; background: linear-gradient(180deg, #f5f1ff, #ffffff); }
+        .audit-box {
+          padding: 32px;
+          background: linear-gradient(180deg, #f5f1ff, #ffffff);
+        }
 
         .audit-grid {
           display: grid;
@@ -519,8 +926,8 @@ export default function Page() {
         }
 
         .form-card :global(.border-neutral-800) { border-color: #d9d1ef !important; }
-        .form-card :global(.bg-neutral-950\/30),
-        .form-card :global(.bg-neutral-950\/60),
+        .form-card :global(.bg-neutral-950\\/30),
+        .form-card :global(.bg-neutral-950\\/60),
         .form-card :global(.bg-neutral-950) { background: #f6f2ff !important; }
         .form-card :global(.text-neutral-100) { color: var(--text) !important; }
         .form-card :global(.text-neutral-300),
@@ -667,6 +1074,16 @@ export default function Page() {
             gap: 14px;
           }
 
+          .nav-right {
+            width: 100%;
+            flex-direction: column;
+            align-items: flex-start;
+          }
+
+          .brand-subtitle {
+            white-space: normal;
+          }
+
           .hero h1 { font-size: 50px; }
 
           .hero p,
@@ -689,7 +1106,7 @@ export default function Page() {
       <main className="page">
         <div className="container">
           <header className="nav">
-            <a className="brand" href="#top" aria-label="Dinky home">
+            <a className="brand" href="#top" aria-label={t.nav.homeAria}>
               <span className="brand-mark-wrap" aria-hidden="true">
                 <Image
                   src="/brand/smile.svg"
@@ -700,55 +1117,75 @@ export default function Page() {
                 />
               </span>
               <span className="brand-word">
-                <span className="brand-title">Dinky</span>
-                <span className="brand-subtitle">Data • Insights • Navigation • Knowledge</span>
+                <span className="brand-title" aria-label="Dinky">
+                  {"Dinky".split("").map((letter, index) => (
+                    <span key={`${letter}-${index}`} className="brand-letter">
+                      {letter}
+                    </span>
+                  ))}
+                </span>
+                <span className="brand-subtitle">{t.brandSubtitle}</span>
               </span>
             </a>
 
-            <div className="nav-links">
-              <a className="nav-link" href="#problem">
-                Problem
-              </a>
-              <a className="nav-link" href="#what-you-get">
-                Deliverables
-              </a>
-              <a className="nav-link" href="#founders">
-                Founders
-              </a>
-              <a className="btn btn-primary" href="#audit">
-                Get Free Audit
-              </a>
+            <div className="nav-right">
+              <div className="lang-switch" role="group" aria-label={t.nav.languageLabel}>
+                <button
+                  type="button"
+                  className={`lang-btn ${locale === "en" ? "lang-btn--active" : ""}`}
+                  onClick={() => setLocale("en")}
+                >
+                  EN
+                </button>
+                <button
+                  type="button"
+                  className={`lang-btn ${locale === "fr" ? "lang-btn--active" : ""}`}
+                  onClick={() => setLocale("fr")}
+                >
+                  FR
+                </button>
+              </div>
+
+              <div className="nav-links">
+                <a className="nav-link" href="#problem">
+                  {t.nav.problem}
+                </a>
+                <a className="nav-link" href="#what-you-get">
+                  {t.nav.deliverables}
+                </a>
+                <a className="nav-link" href="#founders">
+                  {t.nav.founders}
+                </a>
+                <a className="btn btn-primary" href="#audit">
+                  {t.nav.cta}
+                </a>
+              </div>
             </div>
           </header>
 
           <section className="hero">
             <div>
-              <div className="eyebrow">Performance intelligence for e-commerce teams</div>
+              <div className="eyebrow">{t.hero.eyebrow}</div>
 
-              <h1>Turn scattered ad data into clear, profitable decisions.</h1>
+              <h1>{t.hero.title}</h1>
 
-              <p>
-                Dinky helps brands move from multi-channel chaos to one transparent,
-                optimized system. We audit media, measurement, creative, and site
-                performance so you know exactly what is driving growth and what is
-                quietly wasting budget.
-              </p>
+              <p>{t.hero.description}</p>
 
               <div className="hero-actions">
                 <a className="btn btn-primary" href="#audit">
-                  Get Free Audit
+                  {t.hero.primaryCta}
                 </a>
                 <a className="btn btn-secondary" href="#what-you-get">
-                  See Deliverables
+                  {t.hero.secondaryCta}
                 </a>
               </div>
 
               <div className="mini-proof">
-                <div className="mini-chip">Google Ads</div>
-                <div className="mini-chip">Meta Ads</div>
-                <div className="mini-chip">TikTok Ads</div>
-                <div className="mini-chip">GA4 / Shopify</div>
-                <div className="mini-chip">Attribution clarity</div>
+                {t.hero.chips.map((chip) => (
+                  <div key={chip} className="mini-chip">
+                    {chip}
+                  </div>
+                ))}
               </div>
             </div>
 
@@ -756,7 +1193,7 @@ export default function Page() {
               <div className="hero-visual-top">
                 <Image
                   src="/brand/indicates.svg"
-                  alt="Dinky brand illustration"
+                  alt={t.hero.mascotAlt}
                   width={860}
                   height={860}
                   className="hero-mascot"
@@ -765,74 +1202,45 @@ export default function Page() {
 
               <div className="metrics">
                 <div className="metric">
-                  <div className="metric-label">Reported platform ROAS</div>
-                  <div className="metric-value">4.2x</div>
-                  <div className="metric-sub">the story most dashboards tell</div>
+                  <div className="metric-label">{t.hero.metrics.reportedLabel}</div>
+                  <div className="metric-value">{t.hero.metrics.reportedValue}</div>
+                  <div className="metric-sub">{t.hero.metrics.reportedSub}</div>
                 </div>
 
                 <div className="metric">
-                  <div className="metric-label">Actual profit direction</div>
+                  <div className="metric-label">{t.hero.metrics.actualLabel}</div>
                   <div className="metric-value" style={{ color: "var(--danger)" }}>
-                    -8%
+                    {t.hero.metrics.actualValue}
                   </div>
-                  <div className="metric-sub">what Dinky helps explain</div>
+                  <div className="metric-sub">{t.hero.metrics.actualSub}</div>
                 </div>
               </div>
 
               <div className="card">
-                <div className="kicker">Brand philosophy</div>
-                <h3>From chaos to structure, from reports to real navigation.</h3>
-                <p>
-                  Dinky is built around a simple idea: data should not just be
-                  collected. It should help teams see clearly, act confidently,
-                  and grow with less waste.
-                </p>
+                <div className="kicker">{t.hero.philosophy.kicker}</div>
+                <h3>{t.hero.philosophy.title}</h3>
+                <p>{t.hero.philosophy.description}</p>
 
                 <div className="hero-philosophy">
-                  <div className="philosophy-item">
-                    <strong>Data</strong>
-                    <span>Clean inputs across channels, analytics, and store behavior.</span>
-                  </div>
-                  <div className="philosophy-item">
-                    <strong>Navigation</strong>
-                    <span>Clear direction on what to fix first and what to ignore.</span>
-                  </div>
-                  <div className="philosophy-item">
-                    <strong>Yield</strong>
-                    <span>More profitable decisions, not just more reporting noise.</span>
-                  </div>
+                  {t.hero.philosophy.items.map((item) => (
+                    <div key={item.title} className="philosophy-item">
+                      <strong>{item.title}</strong>
+                      <span>{item.text}</span>
+                    </div>
+                  ))}
                 </div>
               </div>
             </div>
           </section>
 
           <section className="summary-grid">
-            <div className="summary-card">
-              <div className="kicker">The pain</div>
-              <h4>You are buying traffic, but not always buying clarity</h4>
-              <p>
-                Most teams have reports. Very few have a reliable diagnosis of
-                what is actually creating profit and what is quietly wasting money.
-              </p>
-            </div>
-
-            <div className="summary-card">
-              <div className="kicker">The difference</div>
-              <h4>Dinky interprets the system, not just the numbers</h4>
-              <p>
-                Dinky does the analytical work for you. We don’t just aggregate
-                data — we interpret it and translate it into decisions.
-              </p>
-            </div>
-
-            <div className="summary-card">
-              <div className="kicker">The result</div>
-              <h4>A calmer, more accountable path to profitable growth</h4>
-              <p>
-                You get priorities, recommendations, and a practical path
-                forward you can execute internally or with our support.
-              </p>
-            </div>
+            {t.summaryCards.map((card) => (
+              <div key={card.title} className="summary-card">
+                <div className="kicker">{card.kicker}</div>
+                <h4>{card.title}</h4>
+                <p>{card.text}</p>
+              </div>
+            ))}
           </section>
         </div>
 
@@ -840,35 +1248,27 @@ export default function Page() {
           <div className="container">
             <div className="section-grid">
               <div className="section-box">
-                <div className="kicker">Why this matters</div>
-                  <h2>Most analytics stacks are useful for reporting, but weak at guiding decisions</h2>
-                <p>
-                  That’s why brands keep scaling into inefficiency. The numbers
-                  feel good enough to continue, but the underlying system is still
-                  leaking value.
-                </p>
+                <div className="kicker">{t.problem.kicker}</div>
+                <h2>{t.problem.title}</h2>
+                <p>{t.problem.text}</p>
 
                 <ul className="bullets">
-                  <li>ROAS looks positive, but contribution margin is weak</li>
-                  <li>Platforms and analytics tell different stories</li>
-                  <li>Budget is allocated to the wrong campaigns or channels</li>
-                  <li>Creative fatigue goes unnoticed for too long</li>
-                  <li>Website friction kills performance after the click</li>
-                  <li>Teams miss growth opportunities because no one is connecting the system end-to-end</li>
+                  {t.problem.bullets.map((bullet) => (
+                    <li key={bullet}>{bullet}</li>
+                  ))}
                 </ul>
               </div>
 
               <div className="section-box section-box--gradient" id="what-you-get">
-                <div className="kicker">Deliverables</div>
-                <h2>What you receive from Dinky</h2>
+                <div className="kicker">{t.deliverables.kicker}</div>
+                <h2>{t.deliverables.title}</h2>
 
                 <div className="deliverables">
-                  <div className="deliverable">Wasted budget analysis across channels and campaigns</div>
-                  <div className="deliverable">Tracking and attribution review</div>
-                  <div className="deliverable">Creative performance analysis</div>
-                  <div className="deliverable">Website conversion friction insights</div>
-                  <div className="deliverable">Missed inventory and channel opportunities</div>
-                  <div className="deliverable">Prioritized action plan with clear next steps</div>
+                  {t.deliverables.items.map((item) => (
+                    <div key={item} className="deliverable">
+                      {item}
+                    </div>
+                  ))}
                 </div>
               </div>
             </div>
@@ -878,33 +1278,17 @@ export default function Page() {
         <section className="section">
           <div className="container">
             <div className="section-box">
-              <div className="kicker">How it works</div>
-              <h2>Simple, founder-led, and built around useful output</h2>
+              <div className="kicker">{t.howItWorks.kicker}</div>
+              <h2>{t.howItWorks.title}</h2>
 
               <div className="steps">
-                <div className="step">
-                  <div className="step-num">01</div>
-                  <h4>Submit your audit request</h4>
-                  <p>Share your store, channels, and current spend range.</p>
-                </div>
-
-                <div className="step">
-                  <div className="step-num">02</div>
-                  <h4>We review up to 3 traffic sources</h4>
-                  <p>Ads, attribution, creative signals, and website behavior.</p>
-                </div>
-
-                <div className="step">
-                  <div className="step-num">03</div>
-                  <h4>You get a first diagnosis</h4>
-                  <p>What is misleading, what is leaking value, and what to fix first.</p>
-                </div>
-
-                <div className="step">
-                  <div className="step-num">04</div>
-                  <h4>Choose your next step</h4>
-                  <p>Use the recommendations internally or continue with a deeper audit.</p>
-                </div>
+                {t.howItWorks.steps.map((step, index) => (
+                  <div key={step.title} className="step">
+                    <div className="step-num">{String(index + 1).padStart(2, "0")}</div>
+                    <h4>{step.title}</h4>
+                    <p>{step.text}</p>
+                  </div>
+                ))}
               </div>
             </div>
           </div>
@@ -915,34 +1299,28 @@ export default function Page() {
             <div className="audit-box">
               <div className="audit-grid">
                 <div>
-                  <div className="kicker">Free audit</div>
-                  <h2>See what is actually broken before you scale harder</h2>
-                  <p>
-                    We review up to 3 traffic sources and show you what is
-                    misleading, what is wasted, and what to fix first. No long
-                    intro calls. No obligation. Just a useful, founder-led
-                    starting point.
-                  </p>
+                  <div className="kicker">{t.audit.kicker}</div>
+                  <h2>{t.audit.title}</h2>
+                  <p>{t.audit.text}</p>
 
                   <div className="audit-list">
-                    <div>• Up to 3 traffic sources reviewed</div>
-                    <div>• Founder-led diagnostic perspective</div>
-                    <div>• Actionable recommendations</div>
-                    <div>• Clear next steps with no obligation</div>
+                    {t.audit.list.map((item) => (
+                      <div key={item}>• {item}</div>
+                    ))}
                   </div>
 
                   <div className="hero-actions">
                     <a className="btn btn-primary" href="#form">
-                      Request Free Audit
+                      {t.audit.primaryCta}
                     </a>
                     <a className="btn btn-secondary" href="#founders">
-                      Meet the Founders
+                      {t.audit.secondaryCta}
                     </a>
                   </div>
                 </div>
 
                 <div className="form-card" id="form">
-                  <AuditRequestForm />
+                  <AuditRequestForm locale={locale} />
                 </div>
               </div>
             </div>
@@ -952,62 +1330,34 @@ export default function Page() {
         <section className="section" id="founders">
           <div className="container">
             <div className="section-box">
-              <div className="kicker">Founder-led</div>
-              <h2>Built by operators who know what profitable performance really looks like</h2>
-              <p>
-                Sergey Liashenko and Alexey Soldov have spent more than 12 years
-                building businesses in advertising and AdTech. They’ve worked on
-                social media advertising platforms, DSP-related products, and
-                performance systems designed for serious clients and real budgets.
-              </p>
+              <div className="kicker">{t.founders.kicker}</div>
+              <h2>{t.founders.title}</h2>
+              <p>{t.founders.text}</p>
 
               <div className="founders">
-                <div className="founder-card">
-                  <div className="founder-photo-wrap">
-                    <Image
-                      src="/founders/sergey-liashenko.png"
-                      alt="Sergey Liashenko"
-                      width={600}
-                      height={600}
-                      className="founder-photo"
-                    />
+                {t.founders.cards.map((founder) => (
+                  <div key={founder.name} className="founder-card">
+                    <div className="founder-photo-wrap">
+                      <Image
+                        src={founder.image}
+                        alt={founder.name}
+                        width={600}
+                        height={600}
+                        className="founder-photo"
+                      />
+                    </div>
+                    <h4>{founder.name}</h4>
+                    <p>{founder.text}</p>
                   </div>
-                  <h4>Sergey Liashenko</h4>
-                  <p>
-                    Co-founder focused on advertising operations, commercial
-                    strategy, and performance execution in real business
-                    environments.
-                  </p>
-                </div>
-
-                <div className="founder-card">
-                  <div className="founder-photo-wrap">
-                    <Image
-                      src="/founders/alexey-soldov.png"
-                      alt="Alexey Soldov"
-                      width={600}
-                      height={600}
-                      className="founder-photo"
-                    />
-                  </div>
-                  <h4>Alexey Soldov</h4>
-                  <p>
-                    Co-founder focused on analytics systems, marketing
-                    infrastructure, and building scalable AdTech products.
-                  </p>
-                </div>
+                ))}
 
                 <div className="founder-card founder-card--philosophy">
-                  <h4>Why Dinky exists</h4>
-                  <p>
-                    Because most companies do not need more dashboards. They need
-                    an intelligent operating view that turns fragmented signals
-                    into clear action.
-                  </p>
+                  <h4>{t.founders.philosophyTitle}</h4>
+                  <p>{t.founders.philosophyText}</p>
                   <ul>
-                    <li>Less noise, more navigation</li>
-                    <li>Less guessing, more accountability</li>
-                    <li>Less reporting theater, more profitable decisions</li>
+                    {t.founders.philosophyBullets.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
                   </ul>
                 </div>
               </div>
@@ -1021,31 +1371,28 @@ export default function Page() {
           <div className="container">
             <div className="footer-grid">
               <div className="footer-col">
-                <h5>Dinky</h5>
+                <h5>{t.footer.aboutTitle}</h5>
                 <div className="footer-brand-row">
                   <Image
                     src="/brand/smile.svg"
-                    alt="Dinky mark"
+                    alt={t.footer.logoAlt}
                     width={60}
                     height={60}
                     className="footer-logo"
                   />
                   <span className="footer-brand-name">Dinky</span>
                 </div>
-                <p>
-                  We help e-commerce teams turn scattered ad data into a clear
-                  diagnosis, priority actions, and measurable growth decisions.
-                </p>
+                <p>{t.footer.aboutText}</p>
               </div>
 
               <div className="footer-col">
-                <h5>Office</h5>
+                <h5>{t.footer.officeTitle}</h5>
                 <p>Clichy, France</p>
                 <p>Rue de Paris, 69</p>
               </div>
 
               <div className="footer-col">
-                <h5>Contact</h5>
+                <h5>{t.footer.contactTitle}</h5>
                 <p>
                   <a href="mailto:hello@dinky.cc">hello@dinky.cc</a>
                 </p>
@@ -1053,8 +1400,8 @@ export default function Page() {
             </div>
 
             <div className="footer-bottom">
-              <span>Created in 2026</span>
-              <span>Performance analytics, attribution clarity, profitable growth.</span>
+              <span>{t.footer.created}</span>
+              <span>{t.footer.bottom}</span>
             </div>
           </div>
         </footer>
